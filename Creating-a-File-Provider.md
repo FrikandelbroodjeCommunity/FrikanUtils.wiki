@@ -2,7 +2,7 @@ Custom file providers are useful for servers that want to have full control over
 
 For an example of an implementation, you can take a look at the [`LocalFileProvider`](../blob/master/FrikanUtils/FileSystem/LocalFileProvider.cs).
 
-## Create a file provider
+## Creating a File Provider
 To create a file provider we need to create a new class which extends `BaseFileProvider`, as shown below. Because this example is not asynchronous, we need to use `Task.FromResult` to get a task which contains the result. You can add your own implementation on how to search for the path and the file. When using a remote storage location, when getting a path the file might first need to be downloaded. The name of the provider functions as a way of ensuring the same provider cannot be registered twice, preventing unnecessary searches.
 
 ```cs

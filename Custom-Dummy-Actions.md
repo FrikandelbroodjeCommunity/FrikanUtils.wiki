@@ -1,5 +1,3 @@
-# Custom Dummy Actions
-
 This system can add custom actions to the Dummy tab of the Remote Admin. It allows an action provider to determine which actions to display for a user, which can then be used by an admin in the game.
 
 ![image](https://raw.githubusercontent.com/FrikandelbroodjeCommunity/FrikanUtils/refs/heads/master/Images/CustomDummyActions.png)

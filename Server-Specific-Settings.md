@@ -84,6 +84,60 @@ After creating your menu, you will need to let the system know to include your m
 
 ## Fields
 
+With this you can not use the normal fields provided by the base game implementation. But for each field there is a corresponding wrapper:
+
+ - `SSButton` -> `Button`
+ - `SSDropdownSetting` -> `Dropdown`
+ - `SSGroupHeader` -> `GroupHeader`
+ - `SSKeybindSetting` -> `Keybind`
+ - `SSSLiderSetting` -> `Slider`
+ - `SSTextArea` -> `TextArea`
+ - `SSPlaintextSetting` -> `TextInput`
+ - `SSTwoButtonSetting` -> `TwoButtonSetting`
+
+For each of these wrappers, the constructor is (almost) the same as for the base game setting. There are a couple of small differences. 
+
+The ID is no longer an `int?`, instead it is changed to an `ushort?`. This is because a part of the actual integer ID is taken up to encode the menu ID the setting belongs to, allowing multiple menus to use the same `ushort` ID values. 
+
+> [!NOTE]
+> If no ID is given, one will be automatically generated. 
+> Keep in mind settings without a given ID can not be retrieved later, although callback actions will still work.
+
+The other difference is in the `isServerOnly` property some of the settings have. The base game uses a `boolean`, however the settings wrapper uses the `ServerOnlyType` enum. Giving the value `ServerOnlyType.Client` is the same as passing a `false` value to the original constructor, and `ServerOnlyType.ServerOnly` the same as passing a `true` value.
+
+The `ServerOnlyType.GlobalServerOnly` represents a server only field which synchronises its value between all clients. So, if one player changes the value, all players will see the new value entered by this player. This is useful if you want certain players (e.g. moderators) to change values globally. An example of this is the volume for the audio module.
+
+### Custom fields
+
+Outside of the default fields, custom fields are possible. Currently there exists only 1, the `TypedDropdown`. The `TypedDropdown` helps making dropdowns for values that are not strings. This is done by extending the `Dropdown` class and converting the given types values to strings (using `ToString()` or a custom method) and using that for the actual dropdown. Then, when getting the value, instead of looking up the value in the string array, it looks it up in the typed array.
+
+An example could be a `TypedDropdown` to select a `HolidayType`:
+
+```csharp
+var values = Enum.GetValues(typeof(HolidayType)).ToArray<HolidayType>();
+var typedDropdown = new TypedDropdown<HolidayType>(
+    settingId,
+    Label,
+    values,
+    values.IndexOf(UtilitiesPlugin.PluginConfig.OverrideHoliday),
+    isServerOnly: ServerOnlyType.Client
+);
+
+// Get the value that is currently selected by the user
+var currentVal = typedDropdown.TypedValue;
+
+// Get the value that is currently selected by the user as string
+var currentValStr = typedDropdown.Value;
+
+// Get all available options
+var currentOptions = typedDropdown.TypedOptions;
+
+// Get all available options as strings
+var currentOptionsStr = typedDropdown.Options;
+```
+
+## Field callbacks
+
 ## Getting fields
 
 ## Updating menus

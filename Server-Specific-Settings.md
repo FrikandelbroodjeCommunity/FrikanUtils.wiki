@@ -138,6 +138,57 @@ var currentOptionsStr = typedDropdown.Options;
 
 ## Field callbacks
 
+When using fields it is possible to register callbacks that will trigger when the player interacts with the fields. Which actions are available differ per setting. As an example, a `Button` has an action for when the player presses the button, whereas a `Keybind` has an action for when the player presses the keybind.
+
 ## Getting fields
 
+There are 2 main ways of getting fields after rendering the menu. This can be done from the `SSSHandler` and from a `MenuBase` instance.
+
+```csharp
+// Change the name of all buttons that belong to the ExampleMenu and have ID=0 regardless of player
+foreach (var field in SSSHandler.GetAllFields<Button>("ExampleMenu", 0)) {
+    field.Label = "New Label";
+}
+
+// Change the name of the button, only for the first player in the list
+SSSHandler.GetField<Button>(Player.List[0], "ExampleMenu", 0).Label = "New Label";
+
+// Change the name of the button, only for the first player in the list
+// But make sure the button actually exists
+if (SSSHandler.TryGetField<Button>(Player.List[0], "ExampleMenu", 0, out var btn)) {
+    btn.Label = "New Label";
+}
+
+// Create a new ExampleMenu instance
+// This will not work as the menu is not registered, nor shown to any players
+// but is only to show which methods are available
+var exampleMenu = new ExampleMenu();
+
+// Change the name of all buttons that belong to the ExampleMenu and have ID=0 regardless of player
+foreach (var field in exampleMenu.GetAllFields<Button>(0)) {
+    field.Label = "New Label";
+}
+
+// Change the name of the button, only for the first player in the list
+exampleMenu.GetField<Button>(Player.List[0], 0).Label = "New Label";
+
+// Change the name of the button, only for the first player in the list
+// But make sure the button actually exists
+if (exampleMenu.TryGetField<Button>(Player.List[0], 0, out var btn)) {
+    btn.Label = "New Label";
+}
+```
+
+## Server only fields
+
+For server only fields it is possible to change several properties after already having rendered the setting. When a setting can be changed the property on the field will have a setter, which automatically synchronises the value with the client. If you attempt to use this setter on a field that is not a server only field, it will not work.
+
 ## Updating menus
+
+It is possible that, after rendering the menus for the first time, you might want to change what is visible within your menu. To do this you can use the `SSSHandler.UpdateAll` or `SSSHandler.UpdatePlayer` function. The `UpdateAll` function will update the Server Specific Settings view for any player that can see the menu. Whereas the `UpdatePlayer` will update the Server Specific Settings view for the given player, _if_ they can see the menu.
+
+The update can be forced, or not, indicated by the `force` boolean. When an update is not forced, the player will only be sent their new settings when they open the Server Specific Settings view. Until then both the client and server will still keep the old settings, meaning anything new that should be rendered is not yet available.
+
+When using force while updating, the settings are immediately updated on the server and client, making any changes available immediately.
+
+In normal use of the system, forcing the update is not necessary.

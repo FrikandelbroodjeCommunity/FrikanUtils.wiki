@@ -1,6 +1,6 @@
  - [Home]()
  - **Server owner Guides**
-   - [Using the File System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Using-the-File-System)
+   - [Using the File System](./Using-the-File-System)
  - **Developer Guides**
    - [Custom Dummy Actions](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Dummy-Actions)
    - [File System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/File-System)

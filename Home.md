@@ -20,4 +20,5 @@ Guides to help developers get familiar with the systems the different modules pr
  - [Custom Keycards](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Keycards)
  - [NPC System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/NPC-System)
  - [Server Specific Settings](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Server-Specific-Settings)
+   - [Global Settings](./Global-Settings)
    - [Submenus](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Submenus)

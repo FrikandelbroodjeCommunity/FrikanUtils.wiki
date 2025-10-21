@@ -183,6 +183,9 @@ if (exampleMenu.TryGetField<Button>(Player.List[0], 0, out var btn)) {
 
 For server only fields it is possible to change several properties after already having rendered the setting. When a setting can be changed the property on the field will have a setter, which automatically synchronises the value with the client. If you attempt to use this setter on a field that is not a server only field, it will not work.
 
+> [!NOTE]
+> Whenever updating a property it will only update the property for the player the field belongs to. To update for all players use `SSSHandler.GetAllFields` or `MenuBase.GetAllFields` to iterate over all instances.
+
 ## Updating menus
 
 It is possible that, after rendering the menus for the first time, you might want to change what is visible within your menu. To do this you can use the `SSSHandler.UpdateAll` or `SSSHandler.UpdatePlayer` function. The `UpdateAll` function will update the Server Specific Settings view for any player that can see the menu. Whereas the `UpdatePlayer` will update the Server Specific Settings view for the given player, _if_ they can see the menu.

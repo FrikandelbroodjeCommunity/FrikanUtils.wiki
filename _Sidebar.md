@@ -11,4 +11,5 @@
  - [Custom Keycards](./Custom-Keycards)
  - [NPC System](./NPC-System)
  - [Server Specific Settings](./Server-Specific-Settings)
+   - [Global Settings](./Global-Settings)
    - [Submenus](./Submenus)

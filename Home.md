@@ -7,10 +7,17 @@
 
 Guides to help server owners set up the plugins, add files to the file system, prevent conflicting systems and more.
 
- - Nothing here _yet_
+ - [Using the File System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Using-the-File-System)
 
 # Developer guides
 
 Guides to help developers get familiar with the systems the different modules provide.
 
- - Nothing here _yet_
+ - [Custom Dummy Actions](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Dummy-Actions)
+ - [File System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/File-System)
+   - [Creating a File Provider](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Creating-a-File-Provider)
+ - [Hint System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Hint-System)
+ - [Custom Keycards](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Keycards)
+ - [NPC System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/NPC-System)
+ - [Server Specific Settings](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Server-Specific-Settings)
+   - [Submenus](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Submenus)

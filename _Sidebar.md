@@ -1,12 +1,14 @@
- - [Home](./Home)
- - **Server owner Guides**
-   - [Using the File System](./Using-the-File-System)
- - **Developer Guides**
-   - [Custom Dummy Actions](./Custom-Dummy-Actions)
-   - [File System](./File-System)
-     - [Creating a File Provider](./Creating-a-File-Provider)
-   - [Hint System](./Hint-System)
-   - [Custom Keycards](./Custom-Keycards)
-   - [NPC System](./NPC-System)
-   - [Server Specific Settings](./Server-Specific-Settings)
-     - [Submenus](./Submenus)
+# Contents
+[Home](./Home)
+
+## Server owner Guides
+ - [Using the File System](./Using-the-File-System)
+## Developer Guides
+ - [Custom Dummy Actions](./Custom-Dummy-Actions)
+ - [File System](./File-System)
+   - [Creating a File Provider](./Creating-a-File-Provider)
+ - [Hint System](./Hint-System)
+ - [Custom Keycards](./Custom-Keycards)
+ - [NPC System](./NPC-System)
+ - [Server Specific Settings](./Server-Specific-Settings)
+   - [Submenus](./Submenus)

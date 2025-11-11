@@ -10,6 +10,7 @@
  - [Hint System](./Hint-System)
  - [Custom Keycards](./Custom-Keycards)
  - [NPC System](./NPC-System)
+   - [Ignoring last human target](./Ignoring-last-human-target)
  - [Server Specific Settings](./Server-Specific-Settings)
    - [Global Settings](./Global-Settings)
    - [Submenus](./Submenus)

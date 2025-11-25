@@ -15,3 +15,7 @@ It is also possible that an ignored player is an SCP. Because the detection requ
 When you want to ignore a player from being detected, you can add them to the ignored list using: `NpcSystem.AddIgnoreHumanTarget`. If the player was already ignored, it will not be added again.
 
 If you want the player to be detected again, you can remove them from the ignored list using: `NpcSystem.RemoveIgnoreHumanTarget`.
+
+### Checking whether someone is ignored
+
+You can check whether someone is ignored when detecting the last target by using `NpcSystem.IsIgnoredHumanTarget`.

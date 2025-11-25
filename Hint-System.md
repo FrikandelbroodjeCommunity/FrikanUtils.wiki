@@ -17,3 +17,15 @@ Sometimes you may want to disable the lobby hints to show your own. You can temp
 ## Rainbow colors
 
 The lobby and game hints allow for rainbow hints, to use these use the `<color=rainbow>` tag, this will be replaced by a color tag which changes color.
+
+##  Examples
+
+```csharp
+// Example that shows the position of the player while in-game
+public static string PositionHint(Player player)
+{
+    return $"Current position: {player.Position}";
+}
+
+HintHandler.AddGameText(PositionHint);
+```

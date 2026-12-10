@@ -1,6 +1,6 @@
 Guides to help developers get familiar with the systems the different modules provide.
 
-## Main systems
+## Main module
 
  - [Custom Dummy Actions](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Dummy-Actions)
  - [File System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/File-System)
@@ -13,6 +13,6 @@ Guides to help developers get familiar with the systems the different modules pr
    - [Global Settings](./Global-Settings)
    - [Submenus](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Submenus)
 
-# Modules
+# Additional modules
 
 Work in progress...

@@ -7,7 +7,7 @@ The features for the plugin will be split per module.
 Allows custom menus within the Dummies section of the Remote Admin menu. The image below is an example of how a jail
 system could look, allowing moderators to select players in their RA and add/remove them from the jail.
 
-![image](../Images/CustomDummyActions.png)
+<img width="512" height="209" alt="CustomDummyActions" src="https://github.com/user-attachments/assets/bb17eb1d-b188-42c0-98ea-4d29d6127669" >
 
 > [!WARNING]
 > This will cause issues with plugins that use other Dummy Action implementations. In the future ways to
@@ -34,7 +34,7 @@ during the game more easily.
 
 To use rainbow text, you can use `<color=rainbow>`. This will only work for hints sent using this hint system.
 
-![image](../Images/HintSystem.png)
+<img width="1170" height="507" alt="HintSystem" src="https://github.com/user-attachments/assets/d7d3c66e-41e5-4dd1-9895-367b42944632" />
 
 ## Keycards
 

@@ -2,16 +2,16 @@ Guides to help developers get familiar with the systems the different modules pr
 
 ## Main module
 
- - [Custom Dummy Actions](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Dummy-Actions)
- - [File System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/File-System)
-   - [Creating a File Provider](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Creating-a-File-Provider)
- - [Hint System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Hint-System)
- - [Custom Keycards](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Custom-Keycards)
- - [NPC System](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/NPC-System)
+ - [Custom Dummy Actions](./Custom-dummy-actions)
+ - [File System](./File-system)
+   - [Creating a File Provider](./Creating-a-File-Provider)
+ - [Hint System](./Hint-system)
+ - [Custom Keycards](./Custom-keycards)
+ - [NPC System](./NPC-system)
    - [Ignoring last human target](./Ignoring-last-human-target)
- - [Server Specific Settings](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Server-Specific-Settings)
-   - [Global Settings](./Global-Settings)
-   - [Submenus](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Submenus)
+ - [Server Specific Settings](./Server-Specific-Settings)
+   - [Global Settings](./Global-settings)
+   - [Submenus](./Submenus)
 
 # Additional modules
 

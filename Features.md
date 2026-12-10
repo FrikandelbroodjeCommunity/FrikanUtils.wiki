@@ -2,6 +2,8 @@ The features for the plugin will be split per module.
 
 # Main module
 
+The features below are always available, unless disabled in the [config](./Configuring-the-plugin).
+
 ## Custom Dummy Actions
 
 Allows custom menus within the Dummies section of the Remote Admin menu. The image below is an example of how a jail
@@ -50,17 +52,10 @@ Developers can use the Custom Keycard wrapper to create custom keycards more eas
 be updated even after it has been given to a player. These custom keycards can also be linked to an actual keycard type,
 allowing them to behave like this linked keycard in SCP-914.
 
-> [!TIP]
-> It is possible to create rainbow keycards, which will shift their hue constantly.
-
 ## Npc
 
 There are some additional helpers to create dummies and get the player for the spawned dummy. One of these helpers also
 uses a custom connection, this way the dummy does not show up in the Remote Admin or on the player list.
-
-> [!TIP]
-> A very basic AI is provided which is able to follow a player. In the future some more AIs may be
-> added ([see future plans](../README.md#future-plans)).
 
 ## Server Specific Settings
 
@@ -84,3 +79,33 @@ things that only trigger during holidays. The `frikanutils.debug` permission is 
 
 # Audio module
 
+The features below will only be available if [NVorbis](https://github.com/NVorbis/NVorbis/releases/tag/v0.10.5) is installed and the module is enabled.
+
+For instructions on how to add audio files, view [adding audio files](./Adding-audio-files)
+
+> [!WARNING]
+> For the Audio API to use an audio file, it needs to be in a <code>.ogg</code> file with <code>mono</code> audio and
+> a refresh rate of <code>48000hz</code>.
+
+## Speaker Audio Player
+
+Allows a plugin to play audio from a file through a speaker. This does not require an NPC, instead playing the audio
+from an invisible point.
+
+## Hub Audio Player
+
+Allows a plugin to player audio through a dummy. If no name for the dummy is provided, a default name will be used,
+which can be set in the config.
+
+## Player Speaker Audio Player
+
+Attaches a speaker to a player or dummy. The audio will be played through the speaker, which follows the player,
+allowing audio to be played in proximity chat even for roles that normally don't allow that.
+
+## Global Settings
+
+The mute setting allows each player to determine whether they want to mute the audio played through the speaker and hub
+audio players. A plugin can override this if the audio has its own requirements.
+
+The volume setting allows server staff to set the default value audio is played at. This is automatically synced with
+the config. A plugin can override this if the audio needs its own volume.

@@ -6,16 +6,24 @@ By default, only the `LocalFileProvider` is included. This will search for files
 
 > [!WARNING]
 > It is not recommended to include sub-folders within the `folder` parameter, the `LocalFileProvider` will be able to handle it, but custom file providers may not. (So, `audio` will be fine but `audio/stingers` may cause issues with custom file providers)
-> 
-> This should be taken into account, even when you are not creating your own custom file providers.
 
 ## Getting files
 
-There are 2 ways of getting a file, either by searching for the path the file exists at, or reading the file and getting its contents. Both methods return a task, this is not used for the `LocalFileProvider` as nothing asynchronous is ran, but it does allow for asynchronously searching for files if needed.
+There are 3 ways of getting a files, depending on how you want to receive the information. The 3 different ways of getting a file are described below.
 
 ### Path
 
 Using `FileHandler.SearchFullPath(string filename, string folder = null, Action<string> onResult = null)` it is possible to search for the path to a file on the drive.
+
+The `filename` should be the full name of the file that needs to be searched for, including the file extension. The `folder` is an optional argument, if a folder is given, it will direct the search to look in that folder.
+
+Because the result is returned within a `Task`, to allow asynchronous file providers, this should be awaited to get the result. However, in some cases you may want to execute code on the main thread using the gathered information. In these cases the `onResult` can be used as this action will be executed on the main thread and given the result.
+
+If the file could not be found, a `null` value is returned.
+
+### String contents
+
+Using `FileHandler.SearchFileContents(string filename, string folder = null, Action<string> onResult = null)` it is possible to search for the string of contents of a file.
 
 The `filename` should be the full name of the file that needs to be searched for, including the file extension. The `folder` is an optional argument, if a folder is given, it will direct the search to look in that folder.
 
@@ -28,13 +36,19 @@ If the file could not be found, a `null` value is returned.
 Using `FileHandler.SearchFile<T>(string filename, string folder = null, Action<string> onResult = null)` it is possible to search for file contents. The contents will be automatically read and converted to the given type `T`, which must be a nullable (`class`) type. 
 
 > [!TIP]
-> If you want to read the stream yourself, you should get the path and from there create the stream.
+> If you want to read the stream yourself, you should get the path to the file and from there create the stream.
 
 The `filename` should be the full name of the file that needs to be searched for, including the file extension. The `folder` is an optional argument, if a folder is given, it will direct the search to look in that folder. The `json` arguments determines the formatting that will be used to read the file, if set to `true` the file needs to be JSON formatted, otherwise it is expected to use the YAML format.
 
 Because the result is returned within a `Task`, to allow asynchronous file providers, this should be awaited to get the result. However, in some cases you may want to execute code on the main thread using the gathered information. In these cases the `onResult` can be used as this action will be executed on the main thread and given the result.
 
 If the file could not be found, a `null` value is returned.
+
+## Recommendations for parameters
+
+Make the folder and filename configurable for files that may be used by other plugins as well. As an example, making the folder and filename configurable for an audio file will make it easy for server hosts to re-use the same audio file for different plugins.
+
+Files that may also be retrieved using the [backup file provider]() should be unique to prevent conflicts, unless you know such a conflict is unlikely or does not matter (such as for audio files).
 
 ## Examples
 
@@ -68,7 +82,7 @@ internal static void AltLoad()
     });
 }
 
-// Example where synchronization matters as it needs to spawn multiple GameObjects.
+// Example where running on the main thread matters as it needs to spawn multiple GameObjects.
 // Takes the file from a folder named "objects".
 internal static void Spawn()
 {

@@ -24,7 +24,7 @@ There is already a basic AI provided, the `FollowingNpc`. It is also possible to
 
 ### Base NPC settings
 
-By default each AI will have various settings about how the NPC can interact with the world (e.g. can it look at SCP-173/SCP-096, can it escape). The NPC can be destroyed using the `BaseNpc.Destroy(DestroyReason reason)` function, where the reason should be given. If you destroy an NPC from your code, it usually is considered a `DestroyReason.Cleanup`.
+By default, each AI will have various settings about how the NPC can interact with the world (e.g. can it look at SCP-173/SCP-096, can it escape). The NPC can be destroyed using the `BaseNpc.Destroy(DestroyReason reason)` function, where the reason should be given. If you destroy an NPC from your code, it usually is considered a `DestroyReason.Cleanup`.
 
 Whenever the SCP is destroyed the `BaseNpc.OnDestroy` action is run, and the destroy reason given. This allows you to react to the NPC dying or being cleaned up in different ways.
 

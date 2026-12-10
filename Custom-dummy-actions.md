@@ -6,6 +6,8 @@ This system can add custom actions to the Dummy tab of the Remote Admin. It allo
 
 As shown above a module can contain multiple actions. To create a new module, create a class that extends the `DummyModuleBase` as shown below. The `Name` given is the name that will be displayed to the user for the module.
 
+Make sure your module name does not match any of the names from the base game, as this may cause unexpected behaviour.
+
 ```cs
 public class ExampleModule : DummyModuleBase
 {
@@ -33,7 +35,7 @@ public override IEnumerable<ModuleAction> GetActions(Player executor, Player tar
 }
 ```
 
-Additionally we can also restrict the options the executor can view, based on who the executor is, or who the target is.
+Additionally, we can also restrict the options the executor can view, based on who the executor is, or who the target is.
 
 ```cs
 public override IEnumerable<ModuleAction> GetActions(Player executor, Player target)
@@ -57,9 +59,9 @@ public override IEnumerable<ModuleAction> GetActions(Player executor, Player tar
 
 ### Actions
 
-In the examples above we have mostly been ignoring the action for each of the `ModuleAction`s. Each action receives 2 arguments, the executor (`Player`) and the selected players (`List<Player>`). The selected players only includes the players for which the action was shown. 
+In the examples above we have mostly been ignoring the action for each of the `ModuleAction`s. Each action receives 2 arguments, the executor (`Player`) and the selected players (`List<Player>`). The selected players only includes the players for which the action was shown, users for which the action is not available will be automatically filtered from this list.
 
-So, if you only show an action when selecting SCP-106, the selected players will only include players who are SCP-106.
+So, if you only show an action when selecting SCP-106 such as in the example above, the selected players will only include players who are SCP-106 even when the underlying command is given other players.
 
 Each action function _must_ return a string value. This is shown to the executor in the Remote Admin, this functions the same as with command responses.
 
@@ -82,11 +84,11 @@ public override bool HasPermission(Player player)
 ```
 
 > [!IMPORTANT]
-> The player will still require the `FacilityManagement` permission as they won't have access to the Dummy system at all otherwise.
+> The executor will always require the `FacilityManagement` permission as they won't have access to the Dummy system otherwise.
 
 ### Registering and unregistering
 
-After creating your module, you will need to let the system know to include your module. This can be done by passing an instance to `RaHandler.RegisterModule(DummyModuleBase module)`. You can later unregister the module by using `RaHandler.UnregisterModule(DummyModuleBase module)`, this will cause the module to no longer be shown. Unregistering should always be done when your plugin is unloaded.
+After creating your module, you will need to let the system know to include your module. This can be done by passing an instance to `CustomDummyHandler.RegisterModule(DummyModuleBase module)`. You can later unregister the module by using `CustomDummyHandler.UnregisterModule(DummyModuleBase module)`, this will cause the module to no longer be shown. Unregistering should always be done when your plugin is unloaded.
 
 > [!WARNING]
 > When registering a module with the same name as a module which is already registered, the new module will override the old module. A warning is shown in the console to indicate a module was overwritten.

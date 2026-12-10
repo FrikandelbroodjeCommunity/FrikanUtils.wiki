@@ -1,9 +1,14 @@
-## [Server owner Guides](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Server-owner-guides)
+## [Server owner Guides](./Server-owner-guides)
+
+ - [Features](./Features)
+ - [Configuring the plugin](./Configuring-the-plugin)
  - [Using the File System](./Using-the-File-System)
 
-## [Developer Guides](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Developer-guides)
+## [Developer Guides](./Developer-guides)
 
 ### Main module
+
+ - [Features](./Features)
  - [Custom Dummy Actions](./Custom-Dummy-Actions)
  - [File System](./File-System)
    - [Creating a File Provider](./Creating-a-File-Provider)

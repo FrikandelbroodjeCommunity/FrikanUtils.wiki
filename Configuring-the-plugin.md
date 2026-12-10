@@ -4,6 +4,9 @@ For more information about what each system or module does, view their overview 
 
 # Main module
 
+For the main  module, the [Server Specific Settings](), [Custom Dummy Actions]() and [Hint System]() may cause conflicts.
+In those cases disable the system in the config.
+
 | Config                      | Default | Description                                                                                                                                                                                                                                                                                                   |
 |-----------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Debug`                     | `false` | When set to true, debug logs will be included in the console. These logs may contain useful information when developing plugins that use FrikanUtils.                                                                                                                                                         |
@@ -20,7 +23,7 @@ For more information about what each system or module does, view their overview 
 | `NoSettingsText`            | ...     | Displayed when the user has at least 1 menu in the Server Specific Settings, but does not have any static menus.                                                                                                                                                                                              |
 | `OverrideHoliday`           | `None`  | The holiday override the server currently uses. Can be `None`, `Christmas`, `Halloween`, or `AprilFools`. Can also be set using its Global Setting.                                                                                                                                                           |
 | `LobbyText`                 | ...     | The text that is displayed in the lobby for all players. If you want to disable this text, leave it empty.                                                                                                                                                                                                    |
-| `RemoteFileProviderUrl`     | Nothing | For instructions on how to use the remote file provider, check the [wiki](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Using-the-File-System).                                                                                                                                               |
+| `RemoteFileProviderUrl`     | Nothing | For instructions on how to use the remote file provider, check the [wiki](./Using-the-File-System).                                                                                                                                               |
 | `RemoteFileProviderUsesHolidays`     | `false` | Whether the remote file provider should attempt to find holiday files. Enabling this may cause additional requests to be made each time a plugin attempts to find a file. |
 
 # Audio module

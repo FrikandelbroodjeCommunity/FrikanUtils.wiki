@@ -3,7 +3,7 @@
 
 ## [Developer Guides](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Developer-guides)
 
-### FrikanUtils
+### Main module
  - [Custom Dummy Actions](./Custom-Dummy-Actions)
  - [File System](./File-System)
    - [Creating a File Provider](./Creating-a-File-Provider)
@@ -15,10 +15,6 @@
    - [Global Settings](./Global-Settings)
    - [Submenus](./Submenus)
 
-### FrikanUtils-Audio
-
-...
-
-### FrikanUtils-ProjectMer
+### Audio module
 
 ...

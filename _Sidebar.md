@@ -1,9 +1,7 @@
-# Contents
-[Home](./Home)
-
-## Server owner Guides
+## [Server owner Guides](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Server-owner-guides)
  - [Using the File System](./Using-the-File-System)
-## Developer Guides
+
+## [Developer Guides](https://github.com/FrikandelbroodjeCommunity/FrikanUtils/wiki/Developer-guides)
 
 ### FrikanUtils
  - [Custom Dummy Actions](./Custom-Dummy-Actions)
